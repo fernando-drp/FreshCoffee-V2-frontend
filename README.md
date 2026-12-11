@@ -58,6 +58,19 @@ Visualización y administración de pedidos.
 
 Actualización del estado de las órdenes.
 
+
+📸 Vistas del proyecto
+
+Tienda
+![Tienda FreshCoffee](./screenshots/coffeeshopA1.png)
+
+Vista de productos
+![Productos FreshCoffee](./screenshots/coffeeshopA3.png)
+
+Panel administrativo
+![Panel administrativo FreshCoffee](./screenshots/freshcoffeeA2.png)
+
+
 ⚙️ Instalación
 
 Clona el repositorio:
