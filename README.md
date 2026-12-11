@@ -61,13 +61,13 @@ Actualización del estado de las órdenes.
 
 📸 Vistas del proyecto
 
-Tienda
+Pgina Inicio
 ![Tienda FreshCoffee](./screenshots/coffeeshopA1.png)
 
-Vista de productos
+Panel administrativo
 ![Productos FreshCoffee](./screenshots/coffeeshopA3.png)
 
-Panel administrativo
+Ordenes
 ![Panel administrativo FreshCoffee](./screenshots/freshcoffeeA2.png)
 
 
