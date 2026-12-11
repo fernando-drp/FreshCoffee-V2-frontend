@@ -15,6 +15,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         const formData = new FormData(form)
         const name = formData.get('name')?.toString() ?? ''
 
+        // console.log('Datos del pedido:', { name, order })
         const { data, error } = await actions.orders.createOrder({name, order})
 
 

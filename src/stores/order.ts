@@ -47,17 +47,21 @@ export const useOrderStore = create<Store>()((set, get) => ({
                     : item
             )
         } else {
+            // Asegurar que el precio sea numérico
+            const price = Number(product.price)
+
             const newItem = {
                 ...product,
+                price,
                 quantity: 1,
-                subtotal: product.price,
+                subtotal: price,
                 key
             }
+
             order = [...currentOrder, newItem]
         }
+
         set({ order })
-        // console.log(get().order);
-        
     },
     deleteItem: (product) => {
         const order = get().order.filter(item => 
@@ -95,58 +99,61 @@ export const useOrderStore = create<Store>()((set, get) => ({
         set({order})
     },
 
-       updateItemSize: async (product, newSize) => {
-        if(!product.key || !newSize) return
+ updateItemSize: async (product, newSize) => {
+    if (!product.key || !newSize) return
 
+    const res = await fetch(`/api/products/${product.id}`)
+    const data = await res.json() as ProductWithVariablePrice
 
+    const updatedData = Object.values(data.acf)
+        .filter((value): value is { size: string; price: number } =>
+            typeof value === 'object' &&
+            value !== null &&
+            'size' in value &&
+            'price' in value
+        )
+        .find(value => value.size === newSize)
 
-        const res = await fetch(`/api/products/${product.id}`)
-        const data = await res.json() as ProductWithVariablePrice
+    if (!updatedData) return
 
-        const updatedData = Object.values(data.acf)
-            .filter( (value) : value is {size: string; price: number } => 
-                typeof value === 'object' &&
-                value !== null &&
-                'size' in value &&
-                'price' in value
-            ).find(value => value.size === newSize)
+    // Convertir el precio a número
+    const price = Number(updatedData.price)
 
-        if(!updatedData) return 
+    const order = get().order
+    const newKey = `${product.id}-${toLowerFirstChar(newSize)}`
 
-        const order = get().order
+    const isMatch = (item: OrderItem, key: string) => item.key === key
 
-        const newKey = `${product.id}-${toLowerFirstChar(newSize)}`
+    const selectedIndex = order.findIndex(item => isMatch(item, product.key!))
+    const existingIndex = order.findIndex(item => isMatch(item, newKey))
 
-        const isMatch = (item: OrderItem, key: string) => item.key === key
+    if (selectedIndex === -1) return
 
-        const selectedIndex = order.findIndex(item => isMatch(item, product.key!))
-        const existingIndex = order.findIndex(item => isMatch(item, newKey))
+    let updatedOrder = [...order]
 
-        let updatedOrder = [...order]
+    if (existingIndex !== -1) {
+        const existingItem = updatedOrder[existingIndex]
+        const mergedQuantity = existingItem.quantity + product.quantity
 
-
-         if(existingIndex !== -1 ) {
-            const existingItem = updatedOrder[existingIndex]
-            const mergedQuantity = existingItem.quantity + product.quantity
-
-            updatedOrder[existingIndex] = {
-                ...existingItem,
-                quantity: mergedQuantity,
-                subtotal: mergedQuantity * existingItem.price
-            }
-
-            if(existingIndex !== selectedIndex ) {
-                updatedOrder.splice(selectedIndex, 1)
-            }
-        } else {
-            updatedOrder[selectedIndex] = {
-                ...product,
-                key: newKey,
-                size: newSize,
-                price: updatedData.price,
-                subtotal: product.quantity * updatedData.price
-            }
+        updatedOrder[existingIndex] = {
+            ...existingItem,
+            quantity: mergedQuantity,
+            subtotal: mergedQuantity * Number(existingItem.price)
         }
-        set({order: updatedOrder})
+
+        if (existingIndex !== selectedIndex) {
+            updatedOrder.splice(selectedIndex, 1)
+        }
+    } else {
+        updatedOrder[selectedIndex] = {
+            ...product,
+            key: newKey,
+            size: newSize,
+            price,
+            subtotal: product.quantity * price
+        }
     }
+
+    set({ order: updatedOrder })
+}
 }))

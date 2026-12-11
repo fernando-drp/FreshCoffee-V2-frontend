@@ -14,20 +14,20 @@ export const orders = {
 
     handler: async (input, ctx) => {
      const token = ctx.cookies.get('FRESHCOFFEE_TOKEN')?.value!
-    //  if(!token) {
-    //     throw new ActionError({
-    //         message: 'hubo un error al crear el pedido',
-    //         code: 'UNAUTHORIZED'
-    //     })
-    //  }
+     if(!token) {
+        throw new ActionError({
+            message: 'hubo un error al crear el pedido',
+            code: 'UNAUTHORIZED'
+        })
+     }
 
-    // const {user} = await verifySession(token)
-    // if(!user) {
-    //     throw new ActionError({
-    //         message: 'hubo un error al crear el pedido',
-    //         code: 'UNAUTHORIZED'
-    //     })
-    // }
+    const {user} = await verifySession(token)
+    if(!user) {
+        throw new ActionError({
+            message: 'hubo un error al crear el pedido',
+            code: 'UNAUTHORIZED'
+        })
+    }
       
     
       const content = formatOrder(input.order)
@@ -75,7 +75,7 @@ export const orders = {
                 })
             }
 
-   const token = ctx.cookies.get('FRESHCOFFEE_TOKEN')?.value!
+       const token = ctx.cookies.get('FRESHCOFFEE_TOKEN')?.value!
 
             const url = `${import.meta.env.API_URL}/freshcoffee_order/${input.id}`
             const res = await fetch(url, {
