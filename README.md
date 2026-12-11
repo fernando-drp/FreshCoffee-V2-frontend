@@ -1,46 +1,122 @@
-# Astro Starter Kit: Basics
+FreshCoffee V2
 
-```sh
-npm create astro@latest -- --template basics
-```
+Aplicación web para una cafetería, desarrollada con Astro, que permite consultar productos, gestionar un carrito de compras y administrar pedidos desde un panel administrativo.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+El proyecto utiliza WordPress como backend mediante su API REST, permitiendo gestionar productos, categorías y órdenes.
 
-## 🚀 Project Structure
+🚀 Tecnologías utilizadas
 
-Inside of your Astro project, you'll see the following folders and files:
+Astro: framework principal para la aplicación.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+React: componentes interactivos.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+TypeScript: tipado estático.
 
-## 🧞 Commands
+Vue: componentes dinámicos.
 
-All commands are run from the root of the project, from a terminal:
+WordPress REST API: gestión y comunicación con el backend.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Zod: validación de datos.
 
-## 👀 Want to learn more?
+React Toastify: notificaciones.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Headless UI: componentes de interfaz.
+
+Heroicons: iconografía.
+
+CSS: estilos y diseño de la aplicación.
+
+✨ Funcionalidades
+
+Tienda
+
+Visualización de productos y categorías.
+
+Navegación por categorías.
+
+Selección de productos y variantes.
+
+Carrito de compras interactivo.
+
+Cálculo de subtotales y totales.
+
+Creación y envío de órdenes.
+
+Panel administrativo
+
+Inicio de sesión.
+
+Gestión de productos.
+
+Creación y edición de productos.
+
+Gestión de categorías.
+
+Carga de imágenes.
+
+Visualización y administración de pedidos.
+
+Actualización del estado de las órdenes.
+
+⚙️ Instalación
+
+Clona el repositorio:
+
+git clone https://github.com/fernando-drp/FreshCoffee-V2-frontend.git
+
+Entra en el directorio:
+
+cd FreshCoffee-V2-frontend
+
+Instala las dependencias:
+
+npm install
+
+Configura las variables de entorno necesarias en un archivo .env, tomando como referencia los nombres utilizados en el proyecto.
+
+Ejecuta el servidor de desarrollo:
+
+npm run dev
+
+Abre la dirección local que muestra Astro en la terminal.
+
+🔐 Variables de entorno
+
+La aplicación requiere configuración para conectarse con el backend de WordPress.
+
+Entre las variables utilizadas se encuentran:
+
+API_URL: dirección de la API REST.
+
+AUTH_URL: endpoint de autenticación.
+
+
+
+📂 Estructura del proyecto
+
+src/
+├── actions/
+├── assets/
+├── auth/
+├── components/
+│   ├── admin/
+│   ├── categories/
+│   ├── order/
+│   ├── products/
+│   └── ui/
+├── layouts/
+├── pages/
+├── stores/
+├── styles/
+├── types/
+└── utils/
+
+👨‍💻 Autor
+
+Fernando De La Rosa
+
+Ingeniero en Tecnologías de la Información y Comunicación (TICs).
+
+GitHub: fernando-drp
+
+Proyecto desarrollado con fines de aprendizaje y práctica de desarrollo web.
